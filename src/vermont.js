@@ -143,22 +143,23 @@ export function barn(E) {
   const wall = S.add(sheet({ U, w: 1.0, h: .4, z: -.118, trans: .2, ppm: 3000, draw: x => { x.fillStyle = PAPER; x.fillRect(-.5, -.2, 1, .4); cut(x, () => { x.lineWidth = .0006; for (let u = -.5; u < .5; u += .014) { x.beginPath(); x.moveTo(u, -.2); x.lineTo(u, .2); x.stroke(); } x.fillRect(.18, .02, .04, .03); }); } }));
   const loft = S.add(sheet({ U, w: 1.0, h: .4, z: -.105, trans: .1, ppm: 3200, draw: x => { x.fillStyle = PAPER; x.fillRect(-.5, .085, 1, .008); x.fillRect(-.5, .093, 1, .1); for (let u = -.45; u < .5; u += .12) x.fillRect(u, -.2, .006, .3);
     const R = mulberry(12); for (let u = -.5; u < .5; u += .002) { const h = .004 + R() * .01; x.fillRect(u, .085 - h, .0012, h); } } }));   // beam, loft floor, posts, hay hanging over the edge
-  const cows = [0, 1, 2, 3, 4].map(i => S.add(sheet({ U, w: .2, h: .12, x: -.24 + i * .115, y: -.1, z: -.098 + i * .0004, trans: .06, ppm: 6000, draw: x => cow(x, 0, -.05, 1.25, i === 2) })));
-  const stalls = S.add(sheet({ U, w: 1.0, h: .4, z: -.092, trans: .06, ppm: 3600, draw: x => { x.fillStyle = PAPER; for (let i = 0; i < 6; i++) { const u = -.31 + i * .115; x.fillRect(u, -.15, .004, .1); x.fillRect(u - .003, -.052, .01, .003); }
+  const CXS = [-.225, -.075, .075, .225];
+  const cows = CXS.map((cx, i) => S.add(sheet({ U, w: .2, h: .12, x: cx, y: -.1, z: -.098 + i * .0004, trans: .06, ppm: 6000, draw: x => cow(x, 0, -.05, 1.1, i === 1) })));
+  const stalls = S.add(sheet({ U, w: 1.0, h: .4, z: -.092, trans: .06, ppm: 3600, draw: x => { x.fillStyle = PAPER; for (let i = 0; i < 5; i++) { const u = -.3 + i * .15; x.fillRect(u, -.15, .004, .1); x.fillRect(u - .003, -.052, .01, .003); }
     x.fillRect(-.5, -.15, 1, .012); x.fillRect(-.5, -.14, 1, .003); } }));   // stall posts, the gutter edge
   const cord = S.add(sheet({ U, w: .02, h: .06, x: BX, y: BY + .025, z: -.08, ay: .03, trans: .05, shadow: false, ppm: 12000, draw: x => { x.fillStyle = PAPER; x.fillRect(-.0005, -.03, .001, .06); x.beginPath(); x.moveTo(-.004, -.028); x.lineTo(.004, -.028); x.lineTo(.002, -.024); x.lineTo(-.002, -.024); x.fill(); } }));
   const bulb = S.add(sheet({ U, w: .02, h: .02, x: BX, y: BY - .005, z: -.0795, trans: .6, glow: 3.0, glowCol: '#ffc27a', ppm: 12000, glowRes: 1, shadow: false, draw: x => { x.fillStyle = '#d8b080'; x.beginPath(); x.ellipse(0, 0, .003, .0038, 0, 0, TAU); x.fill(); }, glowDraw: g => { g.fillStyle = '#000'; g.fillRect(-.01, -.01, .02, .02); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(0, 0, .003, .0038, 0, 0, TAU); g.fill(); } }));
   const flare = S.add(glowDisc(.08, '#ffc88a'));
   const lantern = S.add(sheet({ U, w: .02, h: .03, x: .27, y: -.03, z: -.1, trans: .05, ppm: 12000, draw: x => { x.fillStyle = PAPER; x.fillRect(-.004, -.008, .008, .012); x.beginPath(); x.arc(0, .006, .004, Math.PI, 0); x.fill(); x.fillRect(-.0005, .008, .001, .006); } }));
   const POSE = E.mae;
-  const fig = S.add(sheet({ U, w: .1, h: .14, x: POSE === 'milk' ? -.006 : .2, y: -.1, z: -.086, trans: .02, ppm: 8000, draw: x => mae(x, 0, -.05, POSE === 'milk' ? .085 : .1, POSE === 'milk' ? 'milk' : 'coat') }));
+  const fig = S.add(sheet({ U, w: .1, h: .14, x: POSE === 'milk' ? -.042 : .2, y: -.1, z: -.086, trans: .02, ppm: 8000, draw: x => mae(x, 0, -.05, POSE === 'milk' ? .085 : .1, POSE === 'milk' ? 'milk' : 'coat') }));
   fig.visible = !!POSE;
   const straw = S.add(sheet({ U, w: 1.0, h: .4, z: -.07, trans: .1, ppm: 3000, draw: x => { x.fillStyle = PAPER; band(x, -.5, .5, u => -.152 + .002 * Math.sin(u * 40), -.2); } }));
   const front = S.add(sheet({ U, w: 1.0, h: .4, z: -.03, trans: .03, ppm: 2500, draw: x => { x.fillStyle = PAPER; x.fillRect(-.5, -.2, .07, .4); x.fillRect(.43, -.2, .07, .4); band(x, -.5, .5, () => -.18, -.2); } }));
-  tint(wall, '#8a6440'); tint(loft, '#4a3220'); cows.forEach((m, i) => tint(m, ['#4a3424', '#5e4632', '#a08868', '#3e2c1e', '#6a4c36'][i])); tint(stalls, '#2a1a0e'); tint(cord, '#1a120a'); tint(lantern, '#1e1610'); tint(fig, '#0e0806'); tint(straw, '#8a6a3a'); tint(front, '#0a0604');
+  tint(wall, '#8a6440'); tint(loft, '#4a3220'); cows.forEach((m, i) => tint(m, ['#c8a47c', '#ece0cc', '#b08860', '#d4b490'][i])); tint(stalls, '#2a1a0e'); tint(cord, '#1a120a'); tint(lantern, '#1e1610'); tint(fig, '#0e0806'); tint(straw, '#8a6a3a'); tint(front, '#0a0604');
   const V = {
     row: [[.0, -.03, .48, .0, -.07, -.1], [.02, -.034, .42, .01, -.075, -.1]],
-    mae: [[.0, -.09, .36, -.01, -.105, -.09], [-.006, -.092, .31, -.012, -.106, -.09]],
+    mae: [[-.04, -.09, .36, -.05, -.105, -.09], [-.046, -.092, .31, -.052, -.106, -.09]],
     end: [[.14, -.06, .34, .12, -.08, -.1], [.12, -.06, .3, .1, -.08, -.1]],
   };
   return {
@@ -168,7 +169,7 @@ export function barn(E) {
       const sw = .05 * Math.sin(t * .7) + .02 * Math.sin(t * 1.9); cord.rotation.z = sw; bulb.position.set(BX + Math.sin(sw) * .05, BY - .005 - .0, -.0795);
       glowMat(bulb).value = on; flare.position.set(bulb.position.x, BY - .005, -.079); flare.userData.set(.5 * on);
       U.uLight.value.set(bulb.position.x, BY, -.08); U.uLit.value = .35 + .55 * on;
-      cows.forEach((m, i) => { m.position.x = -.24 + i * .115 + .0015 * Math.sin(t * .23 + i * 2); });
+      cows.forEach((m, i) => { m.position.x = CXS[i] + .0015 * Math.sin(t * .23 + i * 2); });
       winSnow.forEach(s => s.set(t, 1));
       this._f = cam(V, E.view, k, t, S, false); this._expo = .72 + .4 * on;
     },
