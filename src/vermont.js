@@ -135,7 +135,7 @@ export function outside(E) {
 
 // ——— the barn: a row of cows, one hanging bulb, the hay loft above, a small window with snow; Mae milking or standing at the end of the aisle ———
 export function barn(E) {
-  const S = stage({ light: [.0, .05, -.1], lightR: .2, lightCol: '#ffc27a', key: .45, keyCol: '#ffd8b0', amb: .14, ambCol: '#5a4030', floor: .22, keyPos: [-.05, .3, .3], keyTarget: [0, -.03, -.09], keyAngle: 1.1 });
+  const S = stage({ light: [.0, .05, -.1], lightR: .2, lightCol: '#ffc27a', key: .45, keyCol: '#ffd8b0', amb: .24, ambCol: '#6a5040', floor: .22, keyPos: [-.05, .3, .3], keyTarget: [0, -.03, -.09], keyAngle: 1.1 });
   const { U } = S;
   const BX = .0, BY = .055;   // the bulb
   S.add(skyPanel({ w: .3, h: .2, x: .2, y: .03, z: -.125, stops: [[0, '#0a1030'], [1, '#1c2856']], stars: 0 }));
@@ -155,11 +155,11 @@ export function barn(E) {
   fig.visible = !!POSE;
   const straw = S.add(sheet({ U, w: 1.0, h: .4, z: -.07, trans: .1, ppm: 3000, draw: x => { x.fillStyle = PAPER; band(x, -.5, .5, u => -.152 + .002 * Math.sin(u * 40), -.2); } }));
   const front = S.add(sheet({ U, w: 1.0, h: .4, z: -.03, trans: .03, ppm: 2500, draw: x => { x.fillStyle = PAPER; x.fillRect(-.5, -.2, .07, .4); x.fillRect(.43, -.2, .07, .4); band(x, -.5, .5, () => -.18, -.2); } }));
-  tint(wall, '#5a3e26'); tint(loft, '#3a2616'); cows.forEach((m, i) => tint(m, ['#2a1c14', '#3a2a1e', '#6a5440', '#24180f', '#33241a'][i])); tint(stalls, '#2a1a0e'); tint(cord, '#1a120a'); tint(lantern, '#1e1610'); tint(fig, '#0e0806'); tint(straw, '#8a6a3a'); tint(front, '#0a0604');
+  tint(wall, '#8a6440'); tint(loft, '#4a3220'); cows.forEach((m, i) => tint(m, ['#4a3424', '#5e4632', '#a08868', '#3e2c1e', '#6a4c36'][i])); tint(stalls, '#2a1a0e'); tint(cord, '#1a120a'); tint(lantern, '#1e1610'); tint(fig, '#0e0806'); tint(straw, '#8a6a3a'); tint(front, '#0a0604');
   const V = {
-    row: [[.0, .0, .48, .0, -.04, -.1], [.02, -.004, .42, .01, -.045, -.1]],
-    mae: [[-.02, -.07, .26, -.02, -.08, -.09], [-.024, -.074, .22, -.022, -.082, -.09]],
-    end: [[.14, -.03, .3, .12, -.05, -.1], [.12, -.03, .27, .1, -.05, -.1]],
+    row: [[.0, -.03, .48, .0, -.07, -.1], [.02, -.034, .42, .01, -.075, -.1]],
+    mae: [[.0, -.09, .36, -.01, -.105, -.09], [-.006, -.092, .31, -.012, -.106, -.09]],
+    end: [[.14, -.06, .34, .12, -.08, -.1], [.12, -.06, .3, .1, -.08, -.1]],
   };
   return {
     S,
@@ -170,7 +170,7 @@ export function barn(E) {
       U.uLight.value.set(bulb.position.x, BY, -.08); U.uLit.value = .35 + .55 * on;
       cows.forEach((m, i) => { m.position.x = -.24 + i * .115 + .0015 * Math.sin(t * .23 + i * 2); });
       winSnow.forEach(s => s.set(t, 1));
-      this._f = cam(V, E.view, k, t, S, false); this._expo = .5 + .45 * on;
+      this._f = cam(V, E.view, k, t, S, false); this._expo = .72 + .4 * on;
     },
     post() { return { focus: this._f, aper: 5, maxCoc: 4, bloom: { strength: .34, radius: .6, threshold: 1.1 } }; },
     grade() { return { expo: this._expo, vig: .58, sat: .92, contrast: .1, lift: [.006, .003, 0], gain: [1.02, 1, .95] }; },
@@ -179,7 +179,7 @@ export function barn(E) {
 
 // ——— the woodshed passage: wood stacked to the rafters, the sleigh hung up, the wagon; Mae walks right with her armful toward the lit kitchen door ———
 export function shed(E) {
-  const S = stage({ light: [.2, -.04, -.1], lightR: .2, lightCol: '#ffb870', key: .35, keyCol: '#b8c4e8', amb: .16, ambCol: '#3a3a5a', floor: .22, keyPos: [-.05, .3, .3], keyTarget: [0, -.03, -.09], keyAngle: 1.1 });
+  const S = stage({ light: [.2, -.04, -.1], lightR: .2, lightCol: '#ffb870', key: .45, keyCol: '#c8d0ec', amb: .26, ambCol: '#3a3a5a', floor: .22, keyPos: [-.05, .3, .3], keyTarget: [0, -.03, -.09], keyAngle: 1.1 });
   const { U } = S;
   const DX = .2;
   const wall = S.add(sheet({ U, w: 1.0, h: .4, z: -.118, trans: .2, glow: 2.6, glowCol: '#ffc070', ppm: 3000, glowRes: 1, draw: x => { x.fillStyle = PAPER; x.fillRect(-.5, -.2, 1, .4); cut(x, () => { x.lineWidth = .0006; for (let u = -.5; u < .5; u += .016) { x.beginPath(); x.moveTo(u, -.2); x.lineTo(u, .2); x.stroke(); } });
@@ -196,20 +196,20 @@ export function shed(E) {
   const floor = S.add(sheet({ U, w: 1.0, h: .4, z: -.07, trans: .1, ppm: 3000, draw: x => { x.fillStyle = PAPER; band(x, -.5, .5, () => -.15, -.2); } }));
   const front = S.add(sheet({ U, w: 1.0, h: .4, z: -.03, trans: .03, ppm: 2500, draw: x => { x.fillStyle = PAPER; x.fillRect(-.5, -.2, .08, .4); band(x, -.5, .5, () => -.18, -.2); x.fillRect(-.5, .16, 1, .04); } }));
   const flare = S.add(glowDisc(.1, '#ffc88a')); flare.position.set(DX + .025, -.1, -.112);
-  tint(wall, '#3e3428'); tint(door, '#2e2216'); tint(wood, '#6a4a2a'); tint(hung, '#20160e'); tint(wagon, '#1e140c'); tint(fig, '#0c0806'); tint(floor, '#4a3a2a'); tint(front, '#080604');
+  tint(wall, '#5e4c3a'); tint(door, '#3e2e1e'); tint(wood, '#94683c'); tint(hung, '#20160e'); tint(wagon, '#1e140c'); tint(fig, '#0c0806'); tint(floor, '#4a3a2a'); tint(front, '#080604');
   const V = { pile: [[-.12, -.02, .3, -.12, -.04, -.1], [-.06, -.03, .3, -.06, -.05, -.1]], door: [[.12, -.06, .3, .15, -.07, -.1], [.15, -.07, .27, .18, -.08, -.1]] };
   return {
     S,
     update(t) {
       const k = seg(t, E.T0 - 2.4, E.T0 + E.dur), w = seg(t, E.T0, E.T0 + E.dur);
       fig.position.x = E.view === 'door' ? lerp(.06, .19, w) : lerp(-.22, .02, w); fig.position.y = -.1 + .0015 * Math.abs(Math.sin(t * 2.4));
-      const open = E.view === 'door' ? ss(seg(w, .75, .95)) : 0; door.rotation.y = -1.3 * open;
+      const open = E.view === 'door' ? ss(seg(w, .75, .95)) : 0; door.scale.x = 1 - .9 * open; door.position.x = DX + .046 - .025 * door.scale.x;   // swings open toward its hinge
       const l = (.55 + .45 * open) * flick(t); glowMat(wall).value = l; flare.userData.set(.35 * l);
       U.uLight.value.set(DX, -.08, -.1); U.uLit.value = .5 + .3 * l;
       this._f = cam(V, E.view, k, t, S, false);
     },
     post() { return { focus: this._f, aper: 5, maxCoc: 4, bloom: { strength: .34, radius: .6, threshold: 1.1 } }; },
-    grade() { return { expo: .85, vig: .6, sat: .9, contrast: .1, lift: [.002, .003, .01], gain: [1.02, 1, .97] }; },
+    grade() { return { expo: 1.05, vig: .55, sat: .9, contrast: .1, lift: [.002, .003, .01], gain: [1.02, 1, .97] }; },
   };
 }
 
@@ -278,7 +278,7 @@ export function kitchen(E) {
       if (sit && !loop) { const r = .012 * Math.sin(t * .9) * (1 - ss(seg(t, E.T0, E.T0 + 40)) * (E.still ? 1 : .4)); rocker.rotation.z = r; her.rotation.z = r; quilt.rotation.z = r; }
       cat.scale.y = 1 + .04 * (loop ? per(t, 15) : Math.sin(t * 1.6));
       ws.forEach(s => s.set(t, 1));
-      this._f = cam(V, E.view, k, t, S, loop); this._expo = .5 + .42 * Math.max(lightL, fireL * .8);
+      this._f = cam(V, E.view, k, t, S, loop); this._expo = .6 + .42 * Math.max(lightL, fireL * .8);
     },
     post() { return { focus: this._f, aper: 5, maxCoc: 4, bloom: { strength: .34, radius: .6, threshold: 1.1 } }; },
     grade() { return { expo: this._expo, vig: .58, sat: .95, contrast: .1, lift: [.006, .003, 0], gain: [1.02, 1, .95] }; },
