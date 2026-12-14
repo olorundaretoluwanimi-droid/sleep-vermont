@@ -135,7 +135,7 @@ export function outside(E) {
 
 // ——— the barn: a row of cows, one hanging bulb, the hay loft above, a small window with snow; Mae milking or standing at the end of the aisle ———
 export function barn(E) {
-  const S = stage({ light: [.0, .05, -.1], lightR: .2, lightCol: '#ffc27a', key: .45, keyCol: '#ffd8b0', amb: .24, ambCol: '#6a5040', floor: .22, keyPos: [-.05, .3, .3], keyTarget: [0, -.03, -.09], keyAngle: 1.1 });
+  const S = stage({ light: [.0, .05, -.1], lightR: .2, lightCol: '#ffc27a', key: 1.1, keyCol: '#ffd0a0', amb: .34, ambCol: '#6a5040', floor: .22, keyPos: [-.05, .3, .3], keyTarget: [0, -.03, -.09], keyAngle: 1.1 });
   const { U } = S;
   const BX = .0, BY = .055;   // the bulb
   S.add(skyPanel({ w: .3, h: .2, x: .2, y: .03, z: -.125, stops: [[0, '#0a1030'], [1, '#1c2856']], stars: 0 }));
