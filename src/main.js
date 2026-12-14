@@ -1,37 +1,37 @@
-// Outer Banks sleep film: the picture runs to just past the voice; then the 60-s storm loop (?loop=1) carries the ambience (looped + darkened in finish.yml).
+// Vermont sleep film: the picture runs to just past the voice; then the 60-s barn-in-the-snow loop (?loop=1) carries the ambience (looped + darkened in finish.yml).
 // Shots are placed from audio/timeline.json (beat start times in the final soundtrack).
 import * as THREE from 'three';
 import { Pipe } from './post.js';
 import { dispose } from './stage.js';
 import { ss, clamp } from './lib.js';
-import { outside, inside } from './banks.js';
+import { outside, barn, shed, kitchen, parlor } from './vermont.js';
 
 const Q = new URLSearchParams(location.search), SSAA = +(Q.get('ssaa') || 1), LOOP = Q.has('loop');
 const TLJ = await (await fetch('audio/timeline.json')).json();
 const b = TLJ.beats, VE = TLJ.voice_end, PIC = VE + 30;
 // [beat, [shot id, state] ...]: each beat's time is shared evenly between its shots
-const DUSK = { mood: 'dusk', shut: 'open' }, NIGHT = { mood: 'night', shut: 'closed', lit: 1, rain: 1 };
+const K = { hh: 7, mm: 10 }, LATE = { hh: 11, mm: 30 };
 const BEATS = [
-  [0, ['out:row', { ...DUSK, rain: .1 }]],
-  [1, ['out:row', { ...DUSK, rain: .1 }], ['out:sea', { ...DUSK, rain: .15 }], ['out:near', { ...DUSK, rain: .15 }]],
-  [2, ['out:porch', { ...DUSK, rain: .35 }], ['out:near', { ...DUSK, shut: 'closed', rain: .5 }], ['out:row', { ...DUSK, shut: 'closed', rain: .6, lit: .0 }]],
-  [3, ['in:lamp', { fire: .0 }], ['in:fire', {}], ['in:wide', {}]],
-  [4, ['in:table', { soup: 1, radio: 1 }], ['in:wide', { radio: 1 }], ['in:table', { soup: 0, radio: 1 }]],
-  [5, ['in:chair', { ruth: 1 }], ['in:fire', { ruth: 1 }], ['in:chair', { ruth: 1 }]],
-  [6, ['out:near', { ...NIGHT }], ['in:chair', { ruth: 1 }], ['out:sea', { ...NIGHT }], ['in:fire', { ruth: 1 }]],
-  [7, ['in:wide', { lamp: .45, fire: .6 }], ['in:bed', { lamp: .3, fire: .5 }], ['out:storm', { ...NIGHT, lit: .6, loop: 1 }]],
+  [0, ['out:farm', { snow: .5 }]],
+  [1, ['out:farm', { snow: .6 }], ['barn:row', { mae: 'milk' }], ['barn:mae', { mae: 'milk' }], ['barn:row', {}]],
+  [2, ['barn:end', { mae: 'stand', off: 1 }], ['shed:pile', {}], ['shed:door', {}], ['out:house', { snow: .7 }]],
+  [3, ['kitchen:stove', { ...K, light: 1 }], ['kitchen:wide', { ...K }], ['kitchen:clock', { ...K, mm: 50 }], ['kitchen:table', { hh: 8, mm: 15, cocoa: 1 }]],
+  [4, ['parlor:wide', { trim: 0 }], ['parlor:mae', { mae: 1, trim: 0 }], ['parlor:tree', { trim: .3, trimTo: 1 }], ['parlor:wide', { trim: 1, mae: 1 }]],
+  [5, ['parlor:radio', { trim: 1, radio: 1, mae: 1 }], ['parlor:wide', { trim: 1, radio: 1, mae: 1 }], ['out:house', { snow: .8 }], ['parlor:tree', { trim: 1, radio: 1, lampOff: 1 }]],
+  [6, ['kitchen:stove', { ...LATE, mm: 10, hh: 11, light: .6 }], ['kitchen:window', { ...LATE, light: .5 }], ['out:barn', { snow: .8 }], ['kitchen:clock', { ...LATE, light: .5 }]],
+  [7, ['kitchen:rocker', { hh: 11, mm: 35, mae: 'rock', light: .35, fire: .9 }], ['kitchen:wide', { hh: 11, mm: 42, mae: 'rock', light: .2, fire: .8, still: 1 }], ['out:farm', { snow: .8, lit: .5 }], ['kitchen:rocker', { hh: 11, mm: 50, mae: 'rock', light: .1, fire: .7, still: 1 }], ['out:barn', { snow: .8, loop: 1 }]],
 ];
 const SHOTS = [];
 BEATS.forEach(([k, ...shots]) => { const a = b[k] - (k ? 3 : b[0]), e = k < 7 ? b[k + 1] - 3 : VE - 20; shots.forEach(([id, st], i) => SHOTS.push({ id, st, start: a + (e - a) * i / shots.length })); });
 SHOTS[SHOTS.length - 1].start = Math.min(SHOTS[SHOTS.length - 1].start, VE - 60);
-const plan = LOOP ? [{ id: 'out:storm', st: { ...NIGHT, lit: .6, loop: 1 }, start: 0, end: 60 }] : SHOTS;
+const plan = LOOP ? [{ id: 'out:barn', st: { snow: .8, loop: 1 }, start: 0, end: 60 }] : SHOTS;
 const DUR = LOOP ? 60 : PIC;
 plan.forEach((s, i) => { s.end = i + 1 < plan.length ? plan[i + 1].start : DUR; });
 window.TIMELINE = plan.map(s => [s.id, +s.start.toFixed(1)]);
 
 const FROM = Q.has('from') ? +Q.get('from') : 0, TO = Q.has('to') ? +Q.get('to') : DUR;
 window.DUR = +(TO - FROM).toFixed(3);
-const BUILD = { out: outside, in: inside };
+const BUILD = { out: outside, barn, shed, kitchen, parlor };
 const DISS = 3;
 
 const canvas = document.getElementById('c');
